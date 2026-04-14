@@ -1,0 +1,5 @@
+onlyBuiltDependencies:
+  - '@tailwindcss/oxide'
+  - sharp
+overrides:
+  next@>=16.0.0-beta.0 <16.2.3: '>=16.2.3'

@@ -1,0 +1,22 @@
+{
+  "name": "Indoor-O Training",
+  "short_name": "Indoor-O Training",
+  "version": "1.1.1",
+  "description": "Indoor orienteering training app. You will need a printed map!",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a1a",
+  "theme_color": "#1a1a1a",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

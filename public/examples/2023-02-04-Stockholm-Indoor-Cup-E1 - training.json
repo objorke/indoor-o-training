@@ -1,0 +1,870 @@
+{
+  "id": "705c5070-a536-4350-a4dd-3f6409307b93",
+  "eventName": "Stockholm Indoor Cup 2023 E1",
+  "eventDate": "2023-02-04",
+  "exportTime": "2026-04-07T21:16:53.419Z",
+  "country": "sweden",
+  "eventUrl": "https://eventor.orientering.se/Events/Show/43588",
+  "eventImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAgGOxcl_nM14W72x5YMj1kj2E5igDNSrQYA&s",
+  "mapUrl": "https://drive.google.com/drive/folders/1jsxAEx95IzbVmlLuxiqjWCHOGvuxx3B6",
+  "stairs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "F",
+    "G",
+    "H",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "P",
+    "S",
+    "Y"
+  ],
+  "courses": [
+    {
+      "id": "f94e6acd-2128-40b5-aeed-11347bfa1c7b",
+      "courseName": "Bana 1",
+      "classNames": [
+        "Herrar"
+      ],
+      "controls": 27,
+      "floors": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        6,
+        4,
+        2,
+        2,
+        3,
+        3,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "validRoutes": [
+        [
+          {
+            "route": "-",
+            "length": 18
+          },
+          {
+            "route": "Kd",
+            "length": 120
+          },
+          {
+            "route": "KSmh",
+            "length": 177
+          },
+          {
+            "route": "NNfj",
+            "length": 215
+          },
+          {
+            "route": "DSmh",
+            "length": 231
+          },
+          {
+            "route": "KSfj",
+            "length": 262
+          },
+          {
+            "route": "DSfj",
+            "length": 313
+          }
+        ],
+        [
+          {
+            "route": "-",
+            "length": 9
+          },
+          {
+            "route": "NNfj",
+            "length": 224
+          },
+          {
+            "route": "KSfj",
+            "length": 270
+          },
+          {
+            "route": "DSfj",
+            "length": 316
+          },
+          {
+            "route": "KSmhFBBlpLfj",
+            "length": 675
+          },
+          {
+            "route": "DSmhFBBlpLfj",
+            "length": 710
+          }
+        ],
+        [
+          {
+            "route": "J",
+            "length": 54
+          },
+          {
+            "route": "NNf",
+            "length": 178
+          },
+          {
+            "route": "KSf",
+            "length": 225
+          },
+          {
+            "route": "DSf",
+            "length": 271
+          },
+          {
+            "route": "KSmhFBBlpLf",
+            "length": 619
+          },
+          {
+            "route": "DSmhFBBlpLf",
+            "length": 676
+          }
+        ],
+        [
+          {
+            "route": "FlPLbb",
+            "length": 287
+          },
+          {
+            "route": "FmhF",
+            "length": 311
+          },
+          {
+            "route": "FlhF",
+            "length": 320
+          },
+          {
+            "route": "jKSmhF",
+            "length": 393
+          },
+          {
+            "route": "jKSlPLbb",
+            "length": 420
+          },
+          {
+            "route": "jDSmhF",
+            "length": 441
+          },
+          {
+            "route": "FnnKSmhF",
+            "length": 460
+          },
+          {
+            "route": "jDSlPLbb",
+            "length": 465
+          },
+          {
+            "route": "FnnKSlPLbb",
+            "length": 476
+          },
+          {
+            "route": "jNNlPLbb",
+            "length": 486
+          }
+        ],
+        [
+          {
+            "route": "-",
+            "length": 64
+          },
+          {
+            "route": "fHMlPLbb",
+            "length": 390
+          },
+          {
+            "route": "fKSlPLbb",
+            "length": 452
+          },
+          {
+            "route": "fJFlPLbb",
+            "length": 465
+          },
+          {
+            "route": "fDSlPLbb",
+            "length": 503
+          },
+          {
+            "route": "fNNlPLbb",
+            "length": 541
+          },
+          {
+            "route": "fHMsdNNlPLbb",
+            "length": 732
+          }
+        ],
+        [
+          {
+            "route": "BBlp",
+            "length": 137
+          },
+          {
+            "route": "fHMl",
+            "length": 339
+          },
+          {
+            "route": "fKSl",
+            "length": 408
+          },
+          {
+            "route": "fJFl",
+            "length": 414
+          },
+          {
+            "route": "fDSl",
+            "length": 447
+          },
+          {
+            "route": "fNNl",
+            "length": 491
+          },
+          {
+            "route": "fHMsdNNl",
+            "length": 670
+          }
+        ],
+        [
+          {
+            "route": "-",
+            "length": 38
+          },
+          {
+            "route": "PLbbfHMl",
+            "length": 424
+          },
+          {
+            "route": "PLbbfKSl",
+            "length": 493
+          },
+          {
+            "route": "PLbbfJFl",
+            "length": 499
+          },
+          {
+            "route": "PLbbfDSl",
+            "length": 532
+          },
+          {
+            "route": "PLbbfNNl",
+            "length": 576
+          }
+        ],
+        [
+          {
+            "route": "P",
+            "length": 52
+          },
+          {
+            "route": "hFBBl",
+            "length": 387
+          },
+          {
+            "route": "LmhFBBl",
+            "length": 413
+          },
+          {
+            "route": "LfjKSmhFBBl",
+            "length": 647
+          },
+          {
+            "route": "LnnKSmhFBBl",
+            "length": 681
+          },
+          {
+            "route": "LfjDSmhFBBl",
+            "length": 693
+          }
+        ],
+        [
+          {
+            "route": "phD",
+            "length": 196
+          },
+          {
+            "route": "phK",
+            "length": 208
+          },
+          {
+            "route": "pLs",
+            "length": 209
+          },
+          {
+            "route": "pMs",
+            "length": 215
+          },
+          {
+            "route": "pLfjD",
+            "length": 276
+          },
+          {
+            "route": "pLfjK",
+            "length": 285
+          },
+          {
+            "route": "pLnnK",
+            "length": 318
+          },
+          {
+            "route": "pMfjD",
+            "length": 324
+          },
+          {
+            "route": "pLnnD",
+            "length": 326
+          },
+          {
+            "route": "LbbfD",
+            "length": 342
+          },
+          {
+            "route": "LbbfK",
+            "length": 351
+          },
+          {
+            "route": "pMnnD",
+            "length": 374
+          },
+          {
+            "route": "LbbfHMs",
+            "length": 447
+          },
+          {
+            "route": "LbbfJFnnK",
+            "length": 552
+          }
+        ],
+        [
+          {
+            "route": "-",
+            "length": 14
+          },
+          {
+            "route": "SmhD",
+            "length": 220
+          },
+          {
+            "route": "SfjD",
+            "length": 319
+          },
+          {
+            "route": "SnnD",
+            "length": 369
+          },
+          {
+            "route": "SmhJFnnD",
+            "length": 444
+          },
+          {
+            "route": "SlPLbbfD",
+            "length": 527
+          },
+          {
+            "route": "SmhFBBlpLnnD",
+            "length": 770
+          }
+        ],
+        [
+          {
+            "route": "Sm",
+            "length": 157
+          },
+          {
+            "route": "dKSm",
+            "length": 185
+          },
+          {
+            "route": "Sl",
+            "length": 205
+          },
+          {
+            "route": "dJFm",
+            "length": 249
+          },
+          {
+            "route": "dJFl",
+            "length": 255
+          },
+          {
+            "route": "dNNm",
+            "length": 302
+          },
+          {
+            "route": "dNNl",
+            "length": 305
+          },
+          {
+            "route": "SlPLbbfH",
+            "length": 525
+          },
+          {
+            "route": "dJFlPLbbfH",
+            "length": 565
+          },
+          {
+            "route": "dNNlPLbbfH",
+            "length": 611
+          }
+        ],
+        [
+          {
+            "route": "hF",
+            "length": 118
+          },
+          {
+            "route": "MlPLbb",
+            "length": 409
+          },
+          {
+            "route": "MsdJFlPLbb",
+            "length": 689
+          },
+          {
+            "route": "MsdNNlPLbb",
+            "length": 739
+          }
+        ],
+        [
+          {
+            "route": "fK",
+            "length": 157
+          },
+          {
+            "route": "fD",
+            "length": 160
+          },
+          {
+            "route": "fHMs",
+            "length": 253
+          },
+          {
+            "route": "fJFnnD",
+            "length": 377
+          },
+          {
+            "route": "fHMfjD",
+            "length": 386
+          },
+          {
+            "route": "fHMnnD",
+            "length": 424
+          },
+          {
+            "route": "BBlpLs",
+            "length": 492
+          },
+          {
+            "route": "BBlpMs",
+            "length": 498
+          },
+          {
+            "route": "BBlpLfjK",
+            "length": 579
+          },
+          {
+            "route": "BBlpLnnK",
+            "length": 601
+          },
+          {
+            "route": "BBlpLnnD",
+            "length": 632
+          }
+        ],
+        [
+          {
+            "route": "d",
+            "length": 101
+          },
+          {
+            "route": "Smh",
+            "length": 223
+          },
+          {
+            "route": "dJFnn",
+            "length": 248
+          },
+          {
+            "route": "Snn",
+            "length": 289
+          },
+          {
+            "route": "SmhJFnn",
+            "length": 360
+          },
+          {
+            "route": "SlPLbbf",
+            "length": 530
+          },
+          {
+            "route": "SmhFBBlpLnn",
+            "length": 686
+          }
+        ],
+        [
+          {
+            "route": "-",
+            "length": 26
+          },
+          {
+            "route": "NNfj",
+            "length": 206
+          },
+          {
+            "route": "NNmh",
+            "length": 270
+          },
+          {
+            "route": "NNlh",
+            "length": 276
+          },
+          {
+            "route": "NNsd",
+            "length": 348
+          },
+          {
+            "route": "NNlMsd",
+            "length": 384
+          },
+          {
+            "route": "NNlPLbbf",
+            "length": 535
+          },
+          {
+            "route": "NNlPLbbfHMsd",
+            "length": 731
+          }
+        ],
+        [
+          {
+            "route": "KSmhFAAAA",
+            "length": 360
+          },
+          {
+            "route": "KSlPLbbAAAA",
+            "length": 407
+          },
+          {
+            "route": "DSmhFAAAA",
+            "length": 431
+          },
+          {
+            "route": "JFlPLbbAAAA",
+            "length": 449
+          },
+          {
+            "route": "NNmhFAAAA",
+            "length": 463
+          },
+          {
+            "route": "JFmhFAAAA",
+            "length": 463
+          },
+          {
+            "route": "JFlhFAAAA",
+            "length": 464
+          },
+          {
+            "route": "NNlPLbbAAAA",
+            "length": 466
+          },
+          {
+            "route": "DSlPLbbAAAA",
+            "length": 470
+          },
+          {
+            "route": "NNlhFAAAA",
+            "length": 470
+          },
+          {
+            "route": "NNfjDSmhFAAAA",
+            "length": 628
+          }
+        ],
+        [
+          {
+            "route": "aa",
+            "length": 61
+          }
+        ],
+        [
+          {
+            "route": "aa",
+            "length": 75
+          },
+          {
+            "route": "aaBBlphF",
+            "length": 425
+          },
+          {
+            "route": "aaBBlpLmhF",
+            "length": 451
+          },
+          {
+            "route": "aaBBlpLfjKSmhF",
+            "length": 689
+          },
+          {
+            "route": "aaBBlpLnnKSmhF",
+            "length": 722
+          },
+          {
+            "route": "aaBBlpLfjDSmhF",
+            "length": 735
+          }
+        ],
+        [
+          {
+            "route": "-",
+            "length": 14
+          },
+          {
+            "route": "BBlphF",
+            "length": 405
+          },
+          {
+            "route": "BBlpLmhF",
+            "length": 430
+          },
+          {
+            "route": "BBlpLfjKSmhF",
+            "length": 665
+          }
+        ],
+        [
+          {
+            "route": "fHM",
+            "length": 161
+          },
+          {
+            "route": "fKS",
+            "length": 214
+          },
+          {
+            "route": "fDS",
+            "length": 260
+          },
+          {
+            "route": "fJF",
+            "length": 278
+          },
+          {
+            "route": "BBlpL",
+            "length": 294
+          },
+          {
+            "route": "BBlpM",
+            "length": 300
+          },
+          {
+            "route": "BBlphKS",
+            "length": 446
+          },
+          {
+            "route": "BBlphDS",
+            "length": 492
+          },
+          {
+            "route": "BBlpLfjKS",
+            "length": 526
+          },
+          {
+            "route": "BBlpLnnKS",
+            "length": 559
+          },
+          {
+            "route": "BBlpLfjDS",
+            "length": 572
+          },
+          {
+            "route": "BBlpLnnDS",
+            "length": 623
+          }
+        ],
+        [
+          {
+            "route": "-",
+            "length": 43
+          },
+          {
+            "route": "mhJF",
+            "length": 214
+          },
+          {
+            "route": "sdJF",
+            "length": 296
+          },
+          {
+            "route": "sdNN",
+            "length": 346
+          },
+          {
+            "route": "mhFBBlpL",
+            "length": 437
+          }
+        ],
+        [
+          {
+            "route": "ll",
+            "length": 46
+          },
+          {
+            "route": "fjKSll",
+            "length": 305
+          },
+          {
+            "route": "nnKSll",
+            "length": 338
+          },
+          {
+            "route": "fjDSll",
+            "length": 351
+          },
+          {
+            "route": "nnDSll",
+            "length": 411
+          },
+          {
+            "route": "mhFBBlpl",
+            "length": 456
+          },
+          {
+            "route": "fjKSmhFBBlpl",
+            "length": 670
+          },
+          {
+            "route": "nnKSmhFBBlpl",
+            "length": 706
+          },
+          {
+            "route": "fjDSmhFBBlpl",
+            "length": 729
+          },
+          {
+            "route": "nnDSmhFBBlpl",
+            "length": 781
+          }
+        ],
+        [
+          {
+            "route": "LhKc",
+            "length": 224
+          },
+          {
+            "route": "LhDc",
+            "length": 234
+          },
+          {
+            "route": "LMsc",
+            "length": 234
+          },
+          {
+            "route": "LLsc",
+            "length": 239
+          },
+          {
+            "route": "LLfjKc",
+            "length": 315
+          },
+          {
+            "route": "LLfjDc",
+            "length": 331
+          },
+          {
+            "route": "LLnnKc",
+            "length": 348
+          },
+          {
+            "route": "LMfjKc",
+            "length": 352
+          },
+          {
+            "route": "LLnnDc",
+            "length": 374
+          },
+          {
+            "route": "LMnnKc",
+            "length": 386
+          },
+          {
+            "route": "LMnnDc",
+            "length": 428
+          },
+          {
+            "route": "LhJFnnKc",
+            "length": 436
+          },
+          {
+            "route": "LPLbbfKc",
+            "length": 500
+          },
+          {
+            "route": "LPLbbfDc",
+            "length": 503
+          },
+          {
+            "route": "LPLbbfJFnnKc",
+            "length": 708
+          },
+          {
+            "route": "LPLbbfJFnnDc",
+            "length": 747
+          }
+        ],
+        [
+          {
+            "route": "-",
+            "length": 19
+          }
+        ],
+        [
+          {
+            "route": "C",
+            "length": 58
+          }
+        ],
+        [
+          {
+            "route": "-",
+            "length": 17
+          }
+        ],
+        [
+          {
+            "route": "-",
+            "length": 33
+          }
+        ],
+        [
+          {
+            "route": "-",
+            "length": 21
+          }
+        ]
+      ]
+    }
+  ]
+}
