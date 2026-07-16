@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { CourseModel, type Course, type Result, type TrainingEvent, type Phase } from "@/lib/models";
 import { trainingEventToCourses, generateGuid } from "@/lib/utils";
-import { STORAGE_COURSES, STORAGE_HISTORY } from "@/lib/constants";
+import { STORAGE_COURSES, STORAGE_HISTORY, STORAGE_STARRED } from "@/lib/constants";
 
 type Options = {
   setPhase: (phase: Phase) => void;
@@ -12,6 +12,7 @@ type Options = {
 
 export function useCourseState({ setPhase, setTrainingHistory }: Options) {
   const [courses, setCourses] = useState<Course[]>([]);
+  const [starredIds, setStarredIds] = useState<Set<string>>(new Set());
   const [coursesLoaded, setCoursesLoaded] = useState(false);
   const [courseConfig, setCourseConfig] = useState<Course>({
     id: generateGuid(),
@@ -38,6 +39,12 @@ export function useCourseState({ setPhase, setTrainingHistory }: Options) {
       }
     } catch (e) {
       console.error("Failed to load courses", e);
+    }
+    try {
+      const savedStarred = localStorage.getItem(STORAGE_STARRED);
+      if (savedStarred) setStarredIds(new Set(JSON.parse(savedStarred)));
+    } catch {
+      // ignore
     }
     setCoursesLoaded(true);
   }, []);
@@ -214,6 +221,16 @@ export function useCourseState({ setPhase, setTrainingHistory }: Options) {
 
   const handleSkipExampleUpdates = useCallback(() => setPendingExampleUpdates([]), []);
 
+  const handleToggleStar = useCallback((courseId: string) => {
+    setStarredIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(courseId)) next.delete(courseId);
+      else next.add(courseId);
+      localStorage.setItem(STORAGE_STARRED, JSON.stringify([...next]));
+      return next;
+    });
+  }, []);
+
   const handleCourseConfigUpdate = useCallback((updatedConfig: Course) => {
     setCourseConfig(updatedConfig);
     setCourses((prev) => {
@@ -226,8 +243,10 @@ export function useCourseState({ setPhase, setTrainingHistory }: Options) {
     });
   }, []);
 
+  const coursesWithStarred = courses.map((c) => ({ ...c, starred: starredIds.has(c.id) }));
+
   return {
-    courses,
+    courses: coursesWithStarred,
     coursesLoaded,
     setCourses,
     courseConfig,
@@ -252,5 +271,6 @@ export function useCourseState({ setPhase, setTrainingHistory }: Options) {
     handleUpdateFromExamples,
     handleSkipExampleUpdates,
     handleCourseConfigUpdate,
+    handleToggleStar,
   };
 }

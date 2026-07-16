@@ -1,8 +1,9 @@
-export type Phase = "courses" | "course-details" | "define" | "training" | "results" | "all-results" | "qr" | "about";
+export type Phase = "courses" | "course-details" | "define" | "training" | "results" | "all-results" | "qr" | "about" | "statistics";
 
 export interface Route {
   route: string;
   length?: number;
+  difficulty?: number;
 }
 
 export interface Course {
@@ -21,6 +22,7 @@ export interface Course {
   invalidRoutes?: Route[][];
   classNames?: string[];
   updatedAt?: string;
+  starred?: boolean;
 }
 
 export interface TrainingRoute {
@@ -56,6 +58,7 @@ export interface LegResult {
   route: string;
   thinkingTime: number;
   pauseTime?: number;
+  invalidAttempts?: number;
 }
 
 export interface Result {

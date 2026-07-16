@@ -1,7 +1,7 @@
 # Guidelines for Claude
 
 ## General
-- Follow best practices for security, performance, and maintainability in the code.
+- Focus on security, performance, and maintainability in the code.
 - Use descriptive variable and function names to improve readability.
 - Follow a consistent coding style and formatting throughout the codebase.
 

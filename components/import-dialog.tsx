@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
-import { Upload, FileJson, Loader2 } from "lucide-react"
+import { Upload, ArchiveRestore, Loader2 } from "lucide-react"
 
 interface Example {
   title: string
@@ -14,15 +14,17 @@ interface Example {
 interface ImportDialogProps {
   onImportFile: (file: File) => void
   onImportUrl: (url: string) => void
+  onRestoreBackup?: (file: File) => void
   trigger?: React.ReactNode
   open?: boolean
   onOpenChange?: (open: boolean) => void
 }
 
-export function ImportDialog({ onImportFile, onImportUrl, trigger, open, onOpenChange }: ImportDialogProps) {
+export function ImportDialog({ onImportFile, onImportUrl, onRestoreBackup, trigger, open, onOpenChange }: ImportDialogProps) {
   const [examples, setExamples] = useState<Example[]>([])
   const [loading, setLoading] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const backupInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (open) {
@@ -108,6 +110,28 @@ export function ImportDialog({ onImportFile, onImportUrl, trigger, open, onOpenC
               accept=".json"
               onChange={handleBrowseResult}
             />
+            {onRestoreBackup && (
+              <>
+                <Button
+                  variant="outline"
+                  onClick={() => backupInputRef.current?.click()}
+                >
+                  <ArchiveRestore className="mr-2 h-4 w-4" />
+                  Restore backup...
+                </Button>
+                <input
+                  type="file"
+                  ref={backupInputRef}
+                  className="hidden"
+                  accept=".json"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0]
+                    if (file) onRestoreBackup(file)
+                    e.target.value = ""
+                  }}
+                />
+              </>
+            )}
           </div>
         </div>
       </DialogContent>

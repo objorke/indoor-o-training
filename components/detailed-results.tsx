@@ -107,6 +107,7 @@ export function DetailedResults({
   );
   const totalThinkingTime = results.legs.reduce((sum, leg) => sum + (leg.thinkingTime || 0), 0);
   const totalPauseTime = results.legs.reduce((sum, leg) => sum + (leg.pauseTime || 0), 0);
+  const totalInvalidAttempts = results.legs.reduce((sum, leg) => sum + (leg.invalidAttempts || 0), 0);
 
   const totalTime = calculateTrainingTotalTime(results.legs, courseConfig?.validRoutes);
   const totalDiff = bestTimes ? formatDiff(totalTime, bestTimes.bestTotalTime) : null;
@@ -439,6 +440,13 @@ export function DetailedResults({
                         <RouteBadges route={leg.route} size="xs" />
                       </div>
                       <div className="text-xs text-muted-foreground mb-2">{legLength > 0 ? `${legLength}m` : ""}</div>
+                      {/* Invalid attempts */}
+                      {leg.invalidAttempts ? (
+                        <div className="flex items-center gap-1 text-xs text-amber-500 mb-2">
+                          <AlertTriangle className="w-3 h-3" />
+                          {leg.invalidAttempts} invalid {leg.invalidAttempts === 1 ? "try" : "tries"}
+                        </div>
+                      ) : null}
                       {/* Best route */}
                       {didNotFindBestRoute && (
                         <div className="mt-1 pt-2 border-t border-border/40">
@@ -515,6 +523,12 @@ export function DetailedResults({
                   <div className="text-xs text-muted-foreground font-normal mt-1">
                     {totalLength > 0 ? `${totalLength}m` : "—"}
                   </div>
+                  {totalInvalidAttempts > 0 && (
+                    <div className="flex items-center gap-1 text-xs text-amber-500 font-normal mt-1">
+                      <AlertTriangle className="w-3 h-3" />
+                      {totalInvalidAttempts} invalid {totalInvalidAttempts === 1 ? "try" : "tries"}
+                    </div>
+                  )}
                   {totalTimeLost > 0 && (
                     <div className="mt-1 pt-2 border-t border-border/40 flex flex-col gap-1">
                       <div className="text-xs text-muted-foreground font-normal">

@@ -1,6 +1,6 @@
 {
   "name": "Indoor-O Training",
-  "short_name": "Indoor-O Training",
+  "short_name": "Training",
   "version": "1.1.1",
   "description": "Indoor orienteering training app. You will need a printed map!",
   "start_url": "/",

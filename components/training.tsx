@@ -54,6 +54,7 @@ export function Training({ config, onComplete, onCancel }: TrainingProps) {
   const pauseStartTime = useRef<number>(0);
   const totalPausedMs = useRef<number>(0);
   const legPausedMs = useRef<number>(0);
+  const legInvalidAttempts = useRef<number>(0);
 
   const totalLegs = config.controls + 1; // N+1 legs
   const isLastLeg = currentLeg === totalLegs - 1;
@@ -230,6 +231,7 @@ export function Training({ config, onComplete, onCancel }: TrainingProps) {
       route: routeToString(currentRoute),
       thinkingTime: currentLegTime,
       ...(legPause > 0 ? { pauseTime: legPause } : {}),
+      ...(legInvalidAttempts.current > 0 ? { invalidAttempts: legInvalidAttempts.current } : {}),
     };
 
     const updatedResults = [...legResults, newLegResult];
@@ -249,6 +251,7 @@ export function Training({ config, onComplete, onCancel }: TrainingProps) {
       setCurrentRoute([]);
       legStartTime.current = now;
       legPausedMs.current = 0;
+      legInvalidAttempts.current = 0;
     }
   }, [currentLeg, currentRoute, legResults, isLastLeg, config.controls, onComplete, runnerName, findRouteLength]);
 
@@ -272,6 +275,7 @@ export function Training({ config, onComplete, onCancel }: TrainingProps) {
     if (routeValid) {
       nextLeg();
     } else {
+      legInvalidAttempts.current += 1;
       setShowConfirmInvalidRoute(true);
     }
   }, [config.floors, currentLeg, isAtCorrectFloor, isRouteValid, nextLeg]);
@@ -290,6 +294,7 @@ export function Training({ config, onComplete, onCancel }: TrainingProps) {
       setCurrentLeg((prev) => prev - 1);
       setCurrentRoute(stringToRoute(previousLegData.route));
       legStartTime.current = performance.now();
+      legInvalidAttempts.current = previousLegData.invalidAttempts ?? 0;
     }
   }, [currentLeg, legResults]);
 
@@ -525,6 +530,7 @@ export function Training({ config, onComplete, onCancel }: TrainingProps) {
                   if (isRouteValid()) {
                     nextLeg();
                   } else {
+                    legInvalidAttempts.current += 1;
                     setShowConfirmInvalidRoute(true);
                   }
                 }}

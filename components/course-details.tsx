@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button";
-import { Play, BarChart3, Pencil, Globe, Download, ChevronLeft } from "lucide-react";
+import { Play, BarChart2, BarChart3, Pencil, Globe, Download, ChevronLeft } from "lucide-react";
 import type { Course, Result } from "@/lib/models";
 import * as Flags from "country-flag-icons/react/3x2";
 
@@ -49,6 +49,7 @@ interface CourseDetailsProps {
   onStartTraining: () => void;
   onViewResults: () => void;
   onEditCourse: () => void;
+  onViewStatistics: () => void;
 }
 
 export function CourseDetails({
@@ -58,6 +59,7 @@ export function CourseDetails({
   onStartTraining,
   onViewResults,
   onEditCourse,
+  onViewStatistics,
 }: CourseDetailsProps) {
   const courseName = course.courseName || `${course.controls} Controls`;
   const trainingCount = trainingHistory.length;
@@ -124,6 +126,10 @@ export function CourseDetails({
           <Button variant="outline" onClick={onEditCourse}>
             <Pencil className="w-4 h-4 mr-2" />
             Edit Course
+          </Button>
+          <Button variant="outline" onClick={onViewStatistics}>
+            <BarChart2 className="w-4 h-4 mr-2" />
+            Statistics
           </Button>
         </div>
       </div>

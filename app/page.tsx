@@ -10,12 +10,15 @@ import { CoursesOverview } from "@/components/courses-overview";
 import { CourseDetails } from "@/components/course-details";
 import { QRCode } from "@/components/qr-code";
 import { About } from "@/components/about";
+import { Statistics } from "@/components/statistics";
 import { UpdateCourseDialog } from "@/components/update-course-dialog";
 import { ExampleUpdatesDialog } from "@/components/example-updates-dialog";
 import { useCourseState } from "@/hooks/use-course-state";
 import { useTrainingState } from "@/hooks/use-training-state";
 import { useImportHandlers } from "@/hooks/use-import-handlers";
-import type { Phase } from "@/lib/models";
+import type { Course, Result, Phase } from "@/lib/models";
+import { STORAGE_COURSES, STORAGE_HISTORY } from "@/lib/constants";
+import { toast } from "sonner";
 export type { Phase };
 
 function HomeContent() {
@@ -33,6 +36,29 @@ function HomeContent() {
     () => training.getBestTimesForCourse(course.courseConfig),
     [training.getBestTimesForCourse, course.courseConfig],
   );
+
+  const handleRestoreBackup = (restoredCourses: Course[], restoredHistory: Result[]) => {
+    localStorage.setItem(STORAGE_COURSES, JSON.stringify(restoredCourses));
+    localStorage.setItem(STORAGE_HISTORY, JSON.stringify(restoredHistory));
+    course.setCourses(restoredCourses);
+    training.setTrainingHistory(restoredHistory);
+    toast.success(`Backup restored: ${restoredCourses.length} course(s), ${restoredHistory.length} result(s).`);
+  };
+
+  const [statisticsContext, setStatisticsContext] = useState<{
+    initialCourseId: string | null;
+    returnPhase: Phase;
+  }>({ initialCourseId: null, returnPhase: "courses" });
+
+  const handleViewStatisticsFromOverview = () => {
+    setStatisticsContext({ initialCourseId: null, returnPhase: "courses" });
+    setPhase("statistics");
+  };
+
+  const handleViewStatisticsFromDetails = () => {
+    setStatisticsContext({ initialCourseId: course.courseConfig.id, returnPhase: "course-details" });
+    setPhase("statistics");
+  };
 
   const imports = useImportHandlers({
     setCourses: course.setCourses,
@@ -53,8 +79,12 @@ function HomeContent() {
           onSelectCourse={course.handleSelectCourse}
           onCreateCourse={course.handleCreateCourse}
           onImportCourse={imports.handleImportCourse}
+          onRestoreBackup={handleRestoreBackup}
           onViewAbout={() => setPhase("about")}
           onImportFromQR={imports.handleImportFromQR}
+          onToggleStar={course.handleToggleStar}
+          onViewCourseResults={course.handleViewCourseResults}
+          onViewStatistics={handleViewStatisticsFromOverview}
         />
       )}
       {phase === "course-details" && (
@@ -65,6 +95,7 @@ function HomeContent() {
           onStartTraining={course.handleStartTrainingFromDetails}
           onViewResults={course.handleViewResultsFromDetails}
           onEditCourse={course.handleEditCourseFromDetails}
+          onViewStatistics={handleViewStatisticsFromDetails}
         />
       )}
       {phase === "define" && (
@@ -121,6 +152,14 @@ function HomeContent() {
       )}
       {phase === "qr" && <QRCode config={course.courseConfig} onBack={() => setPhase("courses")} />}
       {phase === "about" && <About onBack={() => setPhase("courses")} />}
+      {phase === "statistics" && (
+        <Statistics
+          courses={course.courses}
+          trainingHistory={training.trainingHistory}
+          initialCourseId={statisticsContext.initialCourseId}
+          onClose={() => setPhase(statisticsContext.returnPhase)}
+        />
+      )}
 
       <ExampleUpdatesDialog
         open={course.pendingExampleUpdates.length > 0}

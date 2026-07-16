@@ -237,7 +237,7 @@ Documentation screen covering:
 
 ### Route
 ```typescript
-{ route: string; length?: number }  // length in metres
+{ route: string; length?: number; difficulty?: number }  // length in metres
 ```
 
 Route string encoding: uppercase = up, lowercase = down, `-` = same floor.
